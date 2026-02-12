@@ -1,0 +1,29 @@
+# GitHub Actions CI для tg-bot
+# Назначение: Project repository added via interview pipeline
+# Основной язык: unknown (специфичная конфигурация недоступна)
+
+name: CI — tg-bot
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Info
+        run: |
+          echo "Репозиторий: tg-bot"
+          echo "Основной язык: unknown"
+          echo "Специфичная CI-конфигурация для этого языка отсутствует"
+          echo "Требуется ручная настройка CI"
