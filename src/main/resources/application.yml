@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: tg-bot
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/tgbot}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN}
+
+scheduler:
+  reminder-check-interval: 10000   # ms
+  cleanup-cron: "0 0 3 * * *"      # daily at 03:00 UTC
+  cleanup-retention-days: 90
+
+rate-limit:
+  telegram-messages-per-sec: 1
